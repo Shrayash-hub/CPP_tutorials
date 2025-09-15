@@ -1,0 +1,48 @@
+/*----------------------------------------FREIND FUNCTION-------------------------------------*/
+
+
+/* Properties of friend functions
+1. Not in the scope of class
+2. since it is not in the scope of the class, it cannot be called from the object of that class. c1.sumComplex() == Invalid
+3. Can be invoked without the help of any object
+4. Usually contains the objects as arguments
+5. Can be declared inside public or private section of the class
+6. It cannot access the members directly by their names and need object_name.member_name to access any member.
+*/
+
+#include<iostream>
+using namespace std;
+
+class Complex{
+    int a,b;
+    friend Complex sumComplex(Complex o1, Complex o2);  // we need to declare the prototype of the freind function with the keyword freind
+    public:
+        void setNumber(int n1, int n2){
+            a = n1;
+            b = n2;
+        }
+
+        void printNumber(){
+            cout<<"Your number is "<<a<<" + "<<b<<"i"<<endl;
+        }
+};
+Complex sumComplex(Complex o1, Complex o2){   // freind function is diffrent from member function as it only have access to the private member function of that class
+    Complex o3; // here it is creating the new object
+    o3.setNumber((o1.a + o2.a),(o1.b + o2.b)); // now this will set the value of a = o1.a + o2.a and b = o1.b + 02.b
+    return o3;
+}
+
+int main(){
+    Complex c1, c2, sum; 
+    c1.setNumber(1,4);
+    c1.printNumber();
+    
+    c2.setNumber(5,8);
+    c2.printNumber();
+
+    sum = sumComplex(c1, c2); // as sumComplex is returning an object thats why we are declaring sum as an object in line 36
+    sum.printNumber(); 
+    
+    return 0;
+} 
+
